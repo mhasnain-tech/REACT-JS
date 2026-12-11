@@ -1,0 +1,1 @@
+export default function Input({label,...p}){return(<label className="field"><span>{label}</span><input {...p}/></label>)}

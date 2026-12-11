@@ -1,0 +1,1 @@
+export default function AuthLayout({title,subtitle,children,footer}){return(<div className="auth-wrap"><div className="card auth-card"><h1>{title}</h1>{subtitle&&<p className="muted">{subtitle}</p>}{children}{footer&&<div className="auth-footer">{footer}</div>}</div></div>)}

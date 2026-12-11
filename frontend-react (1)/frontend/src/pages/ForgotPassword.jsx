@@ -1,0 +1,5 @@
+import {Link,useNavigate,useSearchParams} from 'react-router-dom';
+import AuthLayout from '../components/layout/AuthLayout';import Input from '../components/ui/Input';import Button from '../components/ui/Button';import Alert from '../components/ui/Alert';
+import useForm from '../hooks/useForm';import {authApi} from '../api/services';import {useAuth} from '../context/AuthContext';
+export default function ForgotPassword(){const nav=useNavigate();const [sp]=useSearchParams();const auth=useAuth();void nav;void sp;void auth;const {values,onChange,onSubmit,error,success,loading}=useForm({email:''},async v=>{await authApi.forgot(v);nav('/reset-password?email='+encodeURIComponent(v.email))});
+return(<AuthLayout title="Forgot password" subtitle="We will email you an OTP" footer={<Link to="/login" className="link">Back to login</Link>}><form onSubmit={onSubmit}><Alert>{error}</Alert><Alert type="success">{success}</Alert><Input label="Email" name="email" type="email" value={values.email} onChange={onChange} required/><Button type="submit" loading={loading}>Send OTP</Button></form></AuthLayout>)}

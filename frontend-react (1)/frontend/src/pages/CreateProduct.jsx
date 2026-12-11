@@ -1,0 +1,6 @@
+import {productApi} from '../api/services';import useForm from '../hooks/useForm';import Input from '../components/ui/Input';import Button from '../components/ui/Button';import Alert from '../components/ui/Alert';
+export default function CreateProduct(){const {values,setValues,onChange,onSubmit,error,success,loading}=useForm({title:'',price:'',description:''},async v=>{const r=await productApi.create({...v,price:Number(v.price)});setValues({title:'',price:'',description:''});return r.data.message});
+return(<div className="card form-card"><h2>Add product</h2><form onSubmit={onSubmit}><Alert>{error}</Alert><Alert type="success">{success}</Alert>
+<Input label="Title" name="title" value={values.title} onChange={onChange} required/><Input label="Price" name="price" type="number" min="0" value={values.price} onChange={onChange} required/>
+<label className="field"><span>Description</span><textarea name="description" rows="4" value={values.description} onChange={onChange} required/></label>
+<Button type="submit" loading={loading}>Create</Button></form></div>)}

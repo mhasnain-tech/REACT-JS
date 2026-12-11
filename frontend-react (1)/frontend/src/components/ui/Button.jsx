@@ -1,0 +1,1 @@
+export default function Button({variant='primary',loading,children,...p}){return <button className={`btn btn-${variant}`} disabled={loading||p.disabled} {...p}>{loading?'Please wait…':children}</button>}
